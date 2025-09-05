@@ -31,7 +31,7 @@ app.get("/*", async (req, res) => {
     const contents = await s3
       .getObject({
         Bucket: config.bucket,
-        Key: `dist/${id}${filePath}`,
+        Key: `dist/${id}/index.html`,
       })
       .promise();
 
