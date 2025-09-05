@@ -25,13 +25,17 @@ app.get("/*", async (req, res) => {
   const host = req.hostname;
 
   const id = host.split(".")[0];
-  const filePath = req.path;
+  let filePath = req.path;
+
+  if (filePath === "/" || filePath === "") {
+    filePath = "/index.html";
+  }
 
   try {
     const contents = await s3
       .getObject({
         Bucket: config.bucket,
-        Key: `dist/${id}/index.html`,
+        Key: `dist/${id}${filePath}`,
       })
       .promise();
 
